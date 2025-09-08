@@ -1,34 +1,21 @@
-# graficos_de_gantt
-Aula de Histórico de gerenciamento de projetos de software
-```mermaid
-flowchart TD
-    A(["Inicio"])
-    A --> B{"Faça uma escolha"}
-    B --> C["OP1"]
-    B --> D["OP2"]
-    B --> E["OP3"]
- 
-```
-```mermaid
-graph TD;
-    A[Inicio] --> B{Nota >6};
-    B --> |Sim| C[Aprovado];
-    B --> |Não| D[Reprovado];
-```
+## 🔍 Matriz de Criticidade - Método Crystal
 
 ```mermaid
-gantt
-  title Exemplo de Gráfico de Gantt
-  dateFormat  YYYY-MM-DD
-  axisFormat  %d/%m
+graph TD
+    subgraph Matriz de Impacto
 
-  section 1º Semestre
-  1º Bimestre   :a1, 2025-02-02, 60d
-  2º Bimestre   :a2, after a1, 60d
+    AC["1. Ar-condicionado parou (C20)"]:::amarelo
+    SB["2. Sistema bancário fora do ar (D100)"]:::vermelho
+    HP["3. Hospital sem energia (E100)"]:::vermelho
+    AT["4. App de transporte com erro de tarifa (D20)"]:::amarelo
+    BE["5. Bairro sem luz por 6h (E50)"]:::laranja
+    VD["6. Vazamento de dados e-commerce (D50)"]:::laranja
+    EL["7. Elevador parou com pessoas (V100)"]:::vermelho
+    IP["8. Iluminação pública apagada (E20)"]:::amarelo
 
-  section 2º Semestre
-  3º Bimestre   :a3, after a2, 60d
-  4º Bimestre   :a4, after a3, 60d
+    end
 
-
-```
+classDef branco fill:#fff,stroke:#000,color:#000;
+classDef amarelo fill:#FFD84D,stroke:#000,color:#000;
+classDef laranja fill:#FFA233,stroke:#000,color:#000;
+classDef vermelho fill:#E64C3C,stroke:#000,color:#000;
